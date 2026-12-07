@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ice English eBooks</title>
+<meta name="description" content="12 English eBooks, हर शब्द का हिंदी मतलब. Instant PDF, phone पर पढ़िए.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a bright, friendly shop for Hindi speakers who get stuck speaking English
+   IDEA an ice-cold shop window: ice-blue water, the real covers on a sliding shelf
+   PICTURE a swipeable, auto-moving shelf of the 12 real covers in the first screen
+   COLOUR ice aqua #13b6cc hero, deep ink #062a33 nav and footer, coral #ff5a4f buy, sun #ffd23f highlight
+   TYPE Poppins (the covers' own lettering) for English and Devanagari
+   LAYOUT laptop: title and price on top, shelf full width below; phone: title, shelf, buy button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07222a);--ink:light-dark(#062a33,#e8fbff);--soft:light-dark(#44646c,#a9cbd2);--aqua:#13b6cc;--ice:light-dark(#e6f8fb,#0c3440);--line:light-dark(#c9eaf0,#1d4b57);--dark:#062a33;--coral:#ff5a4f;--sun:#ffd23f;--card:light-dark(#ffffff,#0f3a46)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,'Nirmala UI',system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+h1,h2,h3{letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,56px);font-weight:800;line-height:1.32}
+h2{font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1.3}
+h3{font-size:19px;font-weight:700;line-height:1.35}
+p{margin:0}
+.note{background:var(--sun);color:#062a33;font-size:14px;font-weight:600;text-align:center;padding:6px 16px}
+header{position:sticky;top:0;z-index:5}
+.brand{background:var(--bg);border-bottom:1px solid var(--line)}
+.brand .in{max-width:1180px;margin-inline:auto;padding:10px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{background:#fff;border-radius:12px;padding:6px 12px;display:inline-block}
+.logo img{height:30px;width:auto}
+.links{background:var(--dark)}
+.links nav{max-width:1180px;margin-inline:auto;padding:0 max(5vw,16px);display:flex;gap:6px;flex-wrap:wrap}
+.links a{color:#e8fbff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px}
+.links a:hover{background:#0f4552;color:var(--sun)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:14px;border:0;font:700 17px Poppins,sans-serif;text-decoration:none;cursor:pointer}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.buy{background:var(--coral);color:#fff;box-shadow:0 6px 0 #c4382f}
+.buy:active{transform:translateY(4px);box-shadow:0 2px 0 #c4382f}
+.small{min-height:44px;padding:8px 16px;font-size:15px}
+.wa{background:#1fa855;color:#fff;box-shadow:0 6px 0 #137a3c}
+.rz{background:#0c2451;color:#fff;box-shadow:0 6px 0 #04112a}
+.hero{background:var(--aqua);color:#062a33;overflow:hidden}
+.top{display:grid;gap:20px 40px;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:end}
+.hl{background:#fff;padding:0 .2em;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:46ch;margin-top:14px;font-weight:500}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 12px;list-style:none;margin:16px 0 0;padding:0;font-weight:600;font-size:15px}
+.ticks li{background:#062a33;color:#fff;border-radius:999px;padding:4px 14px}
+.side{display:grid;gap:14px;justify-items:start;background:#fff;border-radius:22px;padding:22px}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.price b{font-size:clamp(40px,5vw,54px);font-weight:800;white-space:nowrap;line-height:1}
+.price s{color:#6c8a91;font-size:19px;white-space:nowrap}
+.price span{background:var(--sun);font-weight:700;border-radius:999px;padding:2px 12px;font-size:14px;white-space:nowrap}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.slider{margin-top:clamp(24px,3vw,36px);position:relative}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 4px 18px;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 clamp(200px,22vw,250px);scroll-snap-align:start;background:var(--card);color:var(--ink);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 24px rgba(6,42,51,.18)}
+.slide img{border-radius:10px;aspect-ratio:2/3;object-fit:cover;width:100%}
+.slide h3{font-size:17px}
+.slide p{color:var(--soft);font-size:14px;line-height:1.5}
+.tag{align-self:flex-start;background:var(--coral);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+.ctrl{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:0;background:#062a33;color:#fff;font:800 22px Poppins,sans-serif;cursor:pointer}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:rgba(6,42,51,.3);cursor:pointer}
+.dots button[aria-current=true]{background:#062a33;width:26px;border-radius:6px}
+.sub{color:var(--soft);max-width:62ch;margin-top:10px;font-size:17px}
+.for{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:26px}
+.for div{background:var(--ice);border-radius:18px;padding:20px}
+.steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:26px}
+.step{border-radius:18px;padding:22px;border:2px solid var(--line)}
+.step i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--aqua);color:#062a33;font:800 22px Poppins,sans-serif;font-style:normal;margin-bottom:12px}
+.pay{background:var(--ice)}
+.payg{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:26px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,28px)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.tabs button{min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--ice);font:700 15px/1.3 Poppins,sans-serif;color:var(--ink);cursor:pointer;padding:6px}
+.tabs button[aria-selected=true]{background:#062a33;border-color:#062a33;color:#fff}
+.qr{background:#fff;border-radius:18px;padding:14px;max-width:270px;margin:0 auto 14px;border:2px solid var(--line)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding:12px 0}
+.row small{display:block;color:var(--soft);font-size:13px;font-weight:600}
+.row b{font-size:18px;overflow-wrap:anywhere}
+.copy{background:var(--ice);color:var(--ink);border:2px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;font:700 14px Poppins,sans-serif;cursor:pointer}
+.msg{background:var(--ice);border-radius:14px;padding:14px;white-space:pre-line;font-size:15px;margin:12px 0}
+.after ol{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.ok{color:#0f8a56;font-weight:700;font-size:14px;min-height:22px;margin-top:6px}
+.policy{border-left:6px solid var(--coral);background:var(--ice);border-radius:0 16px 16px 0;padding:18px 20px;max-width:820px;margin-top:22px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--aqua)}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);padding-bottom:12px;max-width:70ch}
+.faq{max-width:820px;margin-top:10px}
+.final{background:var(--coral);color:#fff;text-align:center}
+.final .cta{justify-content:center;margin-top:20px}
+.final{background:linear-gradient(135deg,#ff6a4d,#e8344f)}
+.final .buy{background:#fff;color:#e8344f;box-shadow:0 12px 26px rgba(0,0,0,.22)}
+footer{background:var(--dark);color:#c4e6ec;font-size:15px}
+footer .wrap{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:start}
+footer h3{color:#fff;font-size:17px;margin-bottom:10px}
+.soc{display:flex;gap:10px;flex-wrap:wrap}
+.soc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;background:#0f4552;color:#fff;text-decoration:none;font-weight:600}
+.soc svg{width:20px;height:20px;fill:currentColor}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){html,.track{scroll-behavior:auto}}
+@media(max-width:860px){.top,.payg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links a{padding:10px 8px;font-size:14px}.side{padding:18px}.slide{flex-basis:72%}}
+
+/* v3: dark cinematic hero, readable text, animated pro buttons, coverflow shelf */
+.hero{background:radial-gradient(1200px 520px at 75% 8%,#14506a 0%,rgba(20,80,106,0) 60%),radial-gradient(900px 420px at 0% 100%,#0f3d52 0%,rgba(15,61,82,0) 60%),#081a26;color:#f2fbff}
+.hero h1{color:#fff}
+.hl{background:none;color:#7ee3f0;padding:0;border-radius:0;-webkit-box-decoration-break:slice;box-decoration-break:slice;position:relative;white-space:nowrap}
+.hl::after{content:"";position:absolute;left:0;right:0;bottom:-.16em;height:.12em;border-radius:4px;background:#ff6a4d;transform-origin:left;animation:ul 1.1s .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ul{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.lead{color:#cfe9ef}
+.ticks li{background:rgba(126,227,240,.12);color:#e9fbff;border:1px solid rgba(126,227,240,.35)}
+.side{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#fff}
+.side p{color:#b9d6dd !important}
+.price s{color:#8fb1b9}
+.price span{background:#7ee3f0;color:#062a33}
+.btn{position:relative;overflow:hidden;isolation:isolate;letter-spacing:.01em;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.45) 50%,transparent 80%);transform:translateX(-120%);z-index:-1;animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.btn:active{transform:translateY(2px)}
+.btn .ar{display:inline-block;transition:transform .2s}
+.btn:hover .ar{transform:translateX(5px)}
+.buy{background:linear-gradient(135deg,#ff7a45,#ff3d5a);color:#fff;box-shadow:0 10px 24px rgba(255,61,90,.38),inset 0 -3px 0 rgba(0,0,0,.18)}
+.buy:active{box-shadow:0 4px 10px rgba(255,61,90,.35)}
+.pulse{animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 10px 24px rgba(255,61,90,.38),0 0 0 0 rgba(255,106,77,.55)}70%{box-shadow:0 10px 24px rgba(255,61,90,.38),0 0 0 16px rgba(255,106,77,0)}100%{box-shadow:0 10px 24px rgba(255,61,90,.38),0 0 0 0 rgba(255,106,77,0)}}
+.wa{background:linear-gradient(135deg,#2ad06a,#159a49);box-shadow:0 10px 22px rgba(21,154,73,.35),inset 0 -3px 0 rgba(0,0,0,.18)}
+.rz{background:linear-gradient(135deg,#2f6bff,#0c2f9e);box-shadow:0 10px 22px rgba(12,47,158,.35),inset 0 -3px 0 rgba(0,0,0,.2)}
+.upi{background:linear-gradient(135deg,#7b4dff,#4a22c9);color:#fff;box-shadow:0 10px 22px rgba(74,34,201,.33),inset 0 -3px 0 rgba(0,0,0,.2)}
+.line{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.line:hover{background:rgba(255,255,255,.1)}
+.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+.copy{transition:transform .15s,background .15s}
+.copy:hover{transform:translateY(-2px);background:#d6f3f8}
+.copy.done{background:#0f8a56;color:#fff;border-color:#0f8a56}
+.links a{transition:color .15s,background .15s}
+/* cinematic coverflow shelf */
+.slider{margin-top:clamp(26px,3.4vw,44px);position:relative}
+.stage{position:relative;perspective:1200px}
+.track{gap:0;padding:28px 0 34px;scroll-snap-type:x mandatory;scroll-padding-inline:0}
+.track::before,.track::after{content:"";flex:0 0 calc(50% - clamp(110px,12vw,150px))}
+.slide{flex:0 0 clamp(220px,24vw,300px);scroll-snap-align:center;margin-inline:-14px;background:#0f2c3b;color:#eafcff;box-shadow:0 30px 60px rgba(0,0,0,.45);transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s,filter .45s;will-change:transform}
+.slide p{color:#a9cdd5}
+.slide h3{color:#fff}
+.slide.on{box-shadow:0 34px 70px rgba(0,0,0,.55),0 0 0 2px rgba(126,227,240,.55)}
+.stage::before,.stage::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:3;pointer-events:none}
+.stage::before{left:0;background:linear-gradient(90deg,#081a26,rgba(8,26,38,0))}
+.stage::after{right:0;background:linear-gradient(270deg,#081a26,rgba(8,26,38,0))}
+.glow{position:absolute;left:50%;bottom:6px;width:min(520px,70%);height:40px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(126,227,240,.35),transparent);filter:blur(6px);z-index:0}
+.cap{text-align:center;margin-top:6px;min-height:28px;font-weight:600;color:#cfe9ef}
+.ctrl{justify-content:center;gap:18px}
+.arrows button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);transition:background .2s,transform .2s}
+.arrows button:hover{background:#ff6a4d;transform:scale(1.08)}
+.dots button{background:rgba(255,255,255,.28)}
+.dots button[aria-current=true]{background:#7ee3f0}
+.prog{height:3px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;max-width:260px;margin:12px auto 0}
+.prog i{display:block;height:100%;width:0;background:#7ee3f0}
+@media(prefers-reduced-motion:reduce){.btn::before,.pulse,.hl::after{animation:none}.slide{transition:none}}
+@media(max-width:600px){.slide{flex-basis:64%;margin-inline:-10px}.track::before,.track::after{flex-basis:18%}.stage::before,.stage::after{width:6%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="in">
+    <a class="logo" href="#top" aria-label="Ice English home"><img src="img/logo_wide.png" alt="Ice English"></a>
+    <a class="btn buy small pulse" href="#pay">Buy Now <span class="ar">→</span></a>
+  </div></div>
+  <div class="links"><nav aria-label="Main">
+    <a href="#books">eBooks</a><a href="#how">कैसे मिलेगी</a><a href="#pay">Pay</a><a href="#refund">Refund</a><a href="#faq">FAQ</a>
+  </nav></div>
+</header>
+
+<main id="top">
+  <section class="band hero">
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <h1>English बोलते वक़्त <span class="hl">अटकना बंद</span></h1>
+          <p class="lead">12 eBooks, हर शब्द का आसान हिंदी मतलब. Vocabulary, verbs, idioms, रोज़ के sentences और conversation, सब एक bundle में.</p>
+          <ul class="ticks"><li>Instant PDF</li><li>Phone पर पढ़िए</li><li>10 eBooks + 2 bonus</li></ul>
+        </div>
+        <div class="side">
+          <div class="price"><b>₹149</b><s>MRP ₹999</s><span>12 eBooks</span></div>
+          <a class="btn buy pulse" href="#pay" style="width:100%">Get the Bundle <span class="ar">→</span></a>
+          <a class="btn line small" href="#books" style="width:100%">See all eBooks</a><p style="font-size:14px">UPI या Razorpay से pay कीजिए.</p>
+        </div>
+      </div>
+      <div class="slider" id="books" aria-roledescription="carousel" aria-label="Bundle की eBooks">
+        <div class="stage"><div class="glow"></div><div class="track" id="track" tabindex="0"></div></div>
+        <p class="cap" id="cap" aria-live="polite"></p>
+        <div class="ctrl">
+          <div class="dots" id="dots" role="group" aria-label="eBook चुनिए"></div>
+          <div class="arrows"><button id="prev" aria-label="Previous eBook">‹</button><button id="next" aria-label="Next eBook">›</button></div>
+        </div>
+        <div class="prog"><i id="bar"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>ये bundle किसके लिए है</h2>
+      <div class="for">
+        <div><h3>English समझते हैं, बोल नहीं पाते</h3><p class="sub">रोज़ के sentences और conversation से बोलने की practice.</p></div>
+        <div><h3>Interview या job की तैयारी</h3><p class="sub">सही शब्द, सही pronunciation, और वो गलतियाँ जो सब करते हैं.</p></div>
+        <div><h3>Students और बच्चे</h3><p class="sub">Vocabulary, verbs के तीनों forms और idioms, हिंदी मतलब के साथ.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how" style="padding-top:0">
+    <div class="wrap">
+      <h2>eBook कैसे मिलेगी</h2>
+      <div class="steps">
+        <div class="step"><i>1</i><h3>Pay कीजिए</h3><p class="sub">UPI QR scan कीजिए, या Razorpay से card, netbanking या international payment.</p></div>
+        <div class="step"><i>2</i><h3>WhatsApp पर भेजिए</h3><p class="sub">Payment का screenshot और Order ID WhatsApp पर भेजिए.</p></div>
+        <div class="step"><i>3</i><h3>PDF पाइए</h3><p class="sub">Payment check होते ही सारी eBooks आपको WhatsApp पर मिल जाएँगी.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band pay" id="pay">
+    <div class="wrap">
+      <h2>Pay कीजिए</h2>
+      <p class="sub">कोई भी एक तरीका चुनिए. Pay करने के बाद screenshot WhatsApp पर भेजिए.</p>
+      <div class="payg">
+        <div class="panel">
+          <div class="tabs" role="tablist">
+            <button role="tab" id="t-upi" aria-selected="true" aria-controls="p-upi">1. Pay on UPI</button>
+            <button role="tab" id="t-rz" aria-selected="false" aria-controls="p-rz">2. Pay on Razorpay</button>
+          </div>
+          <div id="p-upi" role="tabpanel">
+            <div class="qr"><img src="img/upi_qr.png" alt="UPI QR code, Mr Ashiq Ali"></div>
+            <p style="text-align:center;font-size:14px;color:var(--soft);margin-bottom:6px">GPay, PhonePe, Paytm, किसी भी UPI app से scan कीजिए</p>
+            <div class="row"><div><small>UPI ID</small><b>iceenglish01@axl</b></div><button class="copy" data-copy="iceenglish01@axl" data-what="UPI ID">Copy</button></div>
+            <div class="row"><div><small>नाम</small><b>Mr Ashiq Ali</b></div></div>
+            <div class="row"><div><small>Amount</small><b>₹149</b></div><button class="copy" data-copy="149" data-what="Amount">Copy</button></div>
+          </div>
+          <div id="p-rz" role="tabpanel" hidden>
+            <h3>Card, netbanking, wallet या international</h3>
+            <p class="sub" style="font-size:16px">Razorpay का secure page खुलेगा. वहाँ pay करके screenshot लीजिए.</p>
+            <div class="cta" style="margin-top:18px"><a class="btn rz" href="https://rzp.io/l/gwc1TuKcu" target="_blank" rel="noopener">Pay with Razorpay <span class="ar">→</span></a></div>
+            <p class="sub" style="font-size:14px">India के बाहर वाले भी इसी से pay कर सकते हैं.</p>
+          </div>
+          <div class="cta" id="upiapp" style="margin-top:12px"><a class="btn upi" href="upi://pay?pa=iceenglish01@axl&amp;pn=Ice%20English&amp;am=149&amp;cu=INR&amp;tn=Ice%20English%20eBooks">Open UPI App <span class="ar">→</span></a></div>
+          <p class="ok" id="ok" aria-live="polite"></p>
+        </div>
+        <div class="panel after">
+          <h3 style="margin-bottom:10px">Payment के बाद</h3>
+          <ol>
+            <li>Payment का screenshot लीजिए.</li>
+            <li>नीचे वाला button दबाइए, message अपने आप WhatsApp में भर जाएगा.</li>
+            <li>Screenshot attach करके भेज दीजिए.</li>
+          </ol>
+          <div class="msg" id="msg"></div>
+          <div class="cta">
+            <a class="btn wa" id="wa" href="https://wa.me/916395783015" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.2-1.3-1.8-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.3-.9 2.1.1.9.4 1.8 1 2.6a10.7 10.7 0 0 0 4.1 3.6c.6.3 1.1.4 1.6.6.6.1 1.2.1 1.7 0 .5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Send on WhatsApp</a>
+            <button class="copy" id="cpmsg">Copy Message</button>
+          </div>
+          <p class="sub" style="font-size:15px">WhatsApp: +91 63957 83015</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="refund">
+    <div class="wrap">
+      <h2>Refund policy</h2>
+      <div class="policy">
+        <p>ये एक digital product है. Download link मिलने के बाद refund नहीं होगा.</p>
+        <p style="margin-top:10px">File न खुले या कोई और issue हो, तो Instagram पर <a href="https://www.instagram.com/iceenglish01">@iceenglish01</a> या email <b>iceenglish01@gmail.com</b> पर contact कीजिए. हम 24 घंटे में help करेंगे.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2>आपके सवाल</h2>
+      <div class="faq" id="faqs"></div>
+    </div>
+  </section>
+
+  <section class="band final">
+    <div class="wrap">
+      <h2>आज से English की practice शुरू कीजिए</h2>
+      <p style="margin-top:10px;font-size:18px">12 eBooks, हिंदी मतलब के साथ, सीधे आपके phone पर.</p>
+      <div class="cta"><a class="btn buy pulse" href="#pay">Get the Bundle · ₹149 <span class="ar">→</span></a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <span class="logo"><img src="img/logo_wide.png" alt="Ice English" style="height:28px;width:auto"></span>
+      <p style="margin-top:12px">English seekhiye, हिंदी मतलब के साथ.</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p>WhatsApp: +91 63957 83015</p>
+      <p>Email: iceenglish01@gmail.com</p>
+    </div>
+    <div>
+      <h3>Follow कीजिए</h3>
+      <div class="soc">
+        <a href="https://www.instagram.com/iceenglish01?evlk=ejZlMDJmZWNpaW1u" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.3 2.3 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 3.6 2.2 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-3.6-2.2-5.6-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C3.9 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1z"/></svg>Instagram</a>
+        <a href="https://www.facebook.com/share/1EzBEGYHMx/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.3H7.4v3.2h2.8V22h3.3z"/></svg>Facebook</a>
+        <a href="https://youtube.com/@iceenglish?si=quW8BWeVJjHmYFc5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg>YouTube</a>
+      </div>
+    </div>
+  </div>
+  <p class="wrap" style="margin-top:24px;font-size:14px">© Ice English. सभी eBooks PDF में.</p>
+</footer>
+
+<script>
+{
+const BOOKS=[
+  ['vocab5000','5000+ Vocabulary','रोज़ के 5000+ शब्द, आसान हिंदी मतलब के साथ'],
+  ['vocab3000','3000+ English Vocabulary','ज़रूरी 3000+ शब्द, हिंदी मतलब के साथ'],
+  ['verbs','1000+ Verbs','V1, V2, V3 तीनों forms, हिंदी मतलब के साथ'],
+  ['sentences','2500+ Daily Use Sentences','रोज़ बोलने वाले sentences, confidence से बोलिए'],
+  ['conversation','English Conversation','असली ज़िंदगी के dialogues, हिंदी help के साथ'],
+  ['mispronounced','Most Mispronounced Words','वो शब्द जो ज़्यादातर लोग गलत बोलते हैं'],
+  ['silent','Silent Words','वो letters जो लिखे जाते हैं पर बोले नहीं जाते'],
+  ['synonyms','Synonyms & Antonyms','एक जैसे और उल्टे मतलब वाले शब्द'],
+  ['intl-idioms','International Idioms & Phrases','Native speakers जैसे natural phrases'],
+  ['indian-idioms','Indian Idioms','हिंदी मुहावरे और उनकी English'],
+  ['tongue-twisters','Tongue Twisters','Pronunciation की मज़ेदार practice',1],
+  ['emojis','Emoji Vocabulary','Emojis से शब्द याद कीजिए',1]];
+const FAQ=[
+  ['Payment के बाद eBook कैसे मिलेगी?','Screenshot और Order ID WhatsApp पर +91 63957 83015 पर भेजिए. Payment check होते ही सारी PDF आपको WhatsApp पर मिल जाएँगी.'],
+  ['India के बाहर से कैसे pay करूँ?','"Razorpay से pay" वाला तरीका चुनिए. वहाँ card से international payment हो जाता है.'],
+  ['क्या ये phone पर खुलेगी?','हाँ. सारी eBooks PDF हैं, जो phone, tablet और laptop पर किसी भी PDF app में खुलती हैं.'],
+  ['हिंदी मतलब हर शब्द के साथ है?','हाँ, हर book में English के साथ आसान हिंदी मतलब दिया गया है.'],
+  ['Refund मिलेगा?','ये digital product है, download link मिलने के बाद refund नहीं होगा. File न खुले तो @iceenglish01 या iceenglish01@gmail.com पर बताइए, 24 घंटे में help मिलेगी.'],
+  ['क्या eBooks share कर सकते हैं?','eBooks सिर्फ़ आपके अपने इस्तेमाल के लिए हैं. कृपया आगे share मत कीजिए.']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const track=document.getElementById('track'),dots=document.getElementById('dots');
+track.innerHTML=BOOKS.map((b,i)=>`<div class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} / ${BOOKS.length}">${b[3]?'<span class="tag">Bonus · Free</span>':''}<img src="img/${b[0]}.jpg" alt="${esc(b[1])} cover" ${i<5?'':'loading="lazy"'}><h3>${esc(b[1])}</h3><p>${esc(b[2])}</p></div>`).join('');
+dots.innerHTML=BOOKS.map((b,i)=>`<button aria-label="${esc(b[1])}"></button>`).join('');
+const slides=[...track.children],db=[...dots.children];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const center=()=>track.scrollLeft+track.clientWidth/2;
+const mid=sl=>sl.offsetLeft-track.offsetLeft+sl.offsetWidth/2;
+const cur=()=>{let best=0,d=1e9;const c=center();slides.forEach((sl,i)=>{const x=Math.abs(mid(sl)-c);if(x<d){d=x;best=i}});return best};
+const cap=document.getElementById('cap');
+const paint=()=>{const c=center(),w=slides[0].offsetWidth||260;const k=cur();slides.forEach((sl,i)=>{const t=Math.max(-2.4,Math.min(2.4,(mid(sl)-c)/w));const a=Math.abs(t);sl.style.transform=RM?'':`perspective(1200px) translateZ(${(-a*120).toFixed(0)}px) rotateY(${(-t*22).toFixed(1)}deg) scale(${(1-a*.08).toFixed(3)})`;sl.style.opacity=(1-Math.min(a,2)*.28).toFixed(2);sl.style.filter=`brightness(${(1-Math.min(a,2)*.22).toFixed(2)})`;sl.style.zIndex=String(10-Math.round(a*3));sl.classList.toggle('on',i===k)});db.forEach((b,i)=>b.setAttribute('aria-current',i===k));cap.textContent=`${k+1} / ${slides.length} · ${BOOKS[k][1]}`};
+const go=i=>{i=(i+slides.length)%slides.length;const sl=slides[i];track.scrollTo({left:mid(sl)-track.clientWidth/2,behavior:RM?'auto':'smooth'})};
+let raf=0;track.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint()})},{passive:true});
+addEventListener('resize',paint);
+document.getElementById('next').addEventListener('click',()=>{pause();go(cur()+1)});
+document.getElementById('prev').addEventListener('click',()=>{pause();go(cur()-1)});
+db.forEach((b,i)=>b.addEventListener('click',()=>{pause();go(i)}));
+slides.forEach((sl,i)=>sl.addEventListener('click',()=>{if(i!==cur()){pause();go(i)}}));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();pause();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();pause();go(cur()-1)}});
+let hold=0;const bar=document.getElementById('bar');const STEP=3200;let t0=performance.now();
+const pause=()=>{hold=Date.now()+7000;t0=performance.now()+7000};
+['pointerdown','touchstart','wheel','focusin'].forEach(ev=>track.addEventListener(ev,pause,{passive:true}));
+const loop=now=>{if(!RM&&!document.hidden&&Date.now()>hold){const p=(now-t0)/STEP;bar.style.width=Math.min(100,p*100)+'%';if(p>=1){t0=now;go(cur()+1)}}else bar.style.width='0%';requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+track.scrollLeft=0;paint();setTimeout(paint,300);
+document.getElementById('faqs').innerHTML=FAQ.map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
+let id='';try{id=sessionStorage.getItem('ie-order')||''}catch(e){}
+if(!id){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';id='IE-'+Array.from({length:4},()=>a[Math.floor(Math.random()*a.length)]).join('');try{sessionStorage.setItem('ie-order',id)}catch(e){}}
+let way='UPI';
+const msgEl=document.getElementById('msg'),wa=document.getElementById('wa');
+const build=()=>{const m=`Hi! Maine Ice English eBook bundle ke liye payment kar diya hai.\nOrder ID: ${id}\nPayment: ${way} · ₹149\nUPI ID: iceenglish01@axl\nScreenshot saath mein bhej raha/rahi hoon.`;msgEl.textContent=m;wa.href='https://wa.me/916395783015?text='+encodeURIComponent(m);return m};
+build();
+const ok=document.getElementById('ok');
+const copy=async(t,what,btn)=>{try{await navigator.clipboard.writeText(t);ok.textContent=what+' copied ✓';if(btn){btn.textContent='Copied ✓';btn.classList.add('done');setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('done')},1800)}}catch(e){ok.textContent='Copy nahi hua, haath se select karke copy kijiye'}};
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.copy,b.dataset.what,b)));
+document.getElementById('cpmsg').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(build());e.target.textContent='Copied ✓'}catch(err){e.target.textContent='Copy failed'}});
+const tabs=[['t-upi','p-upi','UPI'],['t-rz','p-rz','Razorpay']];
+tabs.forEach(([t,,w])=>document.getElementById(t).addEventListener('click',()=>{way=w;build();tabs.forEach(([a,p])=>{const on=a===t;document.getElementById(a).setAttribute('aria-selected',on);document.getElementById(p).hidden=!on})}));
+}
+</script>
+</body>
+</html>
