@@ -18,7 +18,7 @@ const TOPICS = [
   { id: 'refund', p: 'paise wapas|पैसे वापस|do baar|दो बार', q: 'Refund मिलेगा?', w: 'refund return cancel wapas vapas wapis pasand रिफंड रिफ़ंड वापस वापिस कैंसिल पसंद', l: 'money paise पैसे',
     a: 'Course पसंद न आए, तो access मिलने के 3 दिन के अंदर WhatsApp पर लिखिए. पूरे पैसे वापस मिलेंगे और course का access बंद हो जाएगा. 3 दिन के बाद refund नहीं होगा. Payment दो बार कट जाए या access न मिले, तो भी पूरे पैसे वापस मिलेंगे.', go: [wa('Refund')] },
   { id: 'who', p: 'nahi aati|nahi aata|bol nahi|bolna nahi|sikh sakta|sikh sakti|नहीं आती|नहीं आता|बोल नहीं|सीख सकता|सीख सकती', q: 'ये course किसके लिए है?', w: 'beginner zero basic basics grammar kiske weak shuru start ग्रामर किसके शुरू बेसिक कमज़ोर कमजोर', l: 'nahi aati bol pata pati liye नहीं आती बोल पाता पाती',
-    a: 'ये course उन Hindi बोलने वालों के लिए है जो English समझते हैं पर बोल नहीं पाते. Grammar नहीं आती तो भी ठीक है: Level 1 में sounds, alphabet और basic sentence structure से शुरुआत होती है.', go: [join] },
+    a: 'ये course उन Hindi बोलने वालों के लिए है जिन्हें English बिल्कुल नहीं आती. सब कुछ एकदम शुरू से है: Level 1 में sounds, alphabet और basic sentence structure, फिर step by step आगे. पहले से grammar आना ज़रूरी नहीं.', go: [join] },
   { id: 'bonus', q: '5 bonus में क्या है?', w: 'bonus बोनस masterclass drill challenge', l: 'free',
     a: '5 bonus, course के साथ FREE:\n1. Job Interview Masterclass\n2. 500 Daily Sentences\n3. Pronunciation Drill Pack\n4. Grammar बिना रट्टा\n5. 30-Day Speaking Challenge' },
   { id: 'ebooks', q: '12 eBooks कौन सी हैं?', w: 'ebook ebooks book books kitab pdf ईबुक बुक किताब पीडीएफ', l: 'free 12',
