@@ -15,3 +15,9 @@ Run from a work folder that contains `s/`, plus:
 
 Order: `python s/audio.py`, `python s/index.py`, `node s/shot.js r 0 <frames>` (duration x 30),
 then ffmpeg joins `r/fr/%05d.jpg` at 30 fps with `r/mix.wav`.
+
+## Editing real footage (`e/`)
+
+Put the phone clip at `e/in.mp4` (never commit footage) and `rvm_resnet50_fp32.onnx` from the PeterL1n/RobustVideoMatting release v1.0.0 at `m/rvm.onnx`.
+`e/matte.py` cuts out the background, `e/edit.py` holds the cut list and sound, `e/scene2.js` the studio and visuals.
+Order: `matte.py`, `edit.py`, `index2.py`, `shot2.js r 0 <frames>`, then ffmpeg with `e/fr/%05d.jpg` and `e/mix.wav`. Also needs `a/00_bm_george.wav` (the interviewer line).

@@ -1,0 +1,7 @@
+import json,sys,base64,glob
+sys.path.insert(0,'s')
+b=lambda p,m:f'data:{m};base64,'+base64.b64encode(open(p,'rb').read()).decode()
+A='/home/user/Iceenglish/course/assets/'
+css=''.join(f"@font-face{{font-family:Poppins;font-weight:{w};src:url({b(glob.glob(f'f/*poppins*/package/files/poppins-{s}-{w}-normal.woff2')[0],'font/woff2')});unicode-range:{u}}}" for w in(600,800) for s,u in(('latin','U+0000-00FF,U+2000-206F'),('devanagari','U+0900-097F,U+200C-200D,U+20B9,U+25CC')))
+eb=[b(A+f'ebooks/{n}.webp','image/webp') for n in('conversation','sentences','vocab5000','verbs','silent-words','desi-idioms','tongue-twisters')]
+open('e/i.html','w').write(f"<!doctype html><meta charset=utf8><style>{css}*{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Poppins,'Noto Color Emoji';background:#000}}svg{{position:absolute;left:0;top:0}}i{{display:block}}.logo{{position:absolute;left:50px;top:110px;background:#fff;border-radius:16px;padding:10px 18px}}.logo img{{height:40px;display:block}}.cap{{text-wrap:balance;position:absolute;left:70px;right:70px;top:1360px;text-align:center;font-size:66px;line-height:1.28;font-weight:800;color:#fff;-webkit-text-stroke:14px #120c26;paint-order:stroke fill;text-shadow:0 8px 20px #000a}}</style><body><script>const LOGO='{b(A+'logo.webp','image/webp')}',EB={json.dumps(eb)};{open('s/char.js').read()}{open('s/scene.js').read().replace('st(12),st(13)]','st(12),st(12)+1.1]')}{open('e/scene2.js').read()};D={open('e/d.json').read()}</script>")
