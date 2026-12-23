@@ -25,6 +25,8 @@ const TOPICS = [
     a: '12 eBooks, course के साथ FREE: English Conversation, 2500+ Daily Use Sentences, 5000+ Vocabulary, 3000+ English Vocabulary, 1000+ Verbs, Most Mispronounced Words, Silent Words, Synonyms & Antonyms, Indian Idioms, International Idioms & Phrases, Tongue Twisters और Emojis Vocabulary.' },
   { id: 'help', q: 'मदद के लिए किससे बात करूँ?', w: 'help contact support whatsapp call number email baat problem dikkat issue madad मदद संपर्क नंबर बात दिक्कत परेशानी व्हाट्सएप', l: '',
     a: 'WhatsApp +91 63957 83015 या email iceenglish01@gmail.com पर लिखिए.', go: [wa()] },
+  { id: 'name', p: 'naam kya|your name|who are you|kaun ho|aap kaun|tum kaun|नाम क्या|कौन हो|आप कौन', w: 'ashiq aashiq bot robot insan आशिक़ आशिक रोबोट', l: '',
+    a: 'Hi, I am Ashiq ❤️\nOhh sorry 😅 I mean, my name is Ashiq!\nमैं Ice English का automatic helper हूँ. Course के बारे में कुछ भी पूछिए, प्यार से 😊' },
   // The page says nothing about these, so the bot says so and never guesses.
   { id: 'unknown', w: '', strong: 'certificate certificates lifetime validity valid expire live class classes emi installment instalment download guarantee teacher trial demo सर्टिफिकेट सर्टिफ़िकेट लाइफटाइम वैलिडिटी लाइव डाउनलोड किस्त गारंटी टीचर डेमो',
     a: 'इसकी जानकारी मेरे पास नहीं है. सही जवाब के लिए WhatsApp पर पूछ लीजिए.', wa: 1 }
@@ -63,22 +65,29 @@ const answer = text => {
     return { id: 'lesson', a: 'हाँ, course में ये है:\n' + few.map(l => `• Lesson ${l.n}: ${l.t}`).join('\n') + (les.length > 6 ? `\nऔर ${les.length - 6} lessons भी.` : ''), go: [{ t: 'पूरी list देखिए', h: '#lessons' }, join] };
   }
   if (best) return { id: best.t.id, a: best.t.a, go: best.t.go };
-  if (toks.length < 4 && toks.some(t => HELLO.includes(t))) return { id: 'hello', a: 'Hello! 😊 Course के बारे में क्या जानना है?' };
+  if (toks.length < 4 && toks.some(t => HELLO.includes(t))) return { id: 'hello', a: 'Hello! 😊 मैं Ashiq. Course के बारे में क्या जानना है? पूछिए, प्यार से 💜' };
   if (toks.some(t => THANKS.includes(t))) return { id: 'thanks', a: 'आपका स्वागत है! 😊 कुछ और पूछना हो तो लिखिए.' };
   return { id: 'none', a: 'माफ़ कीजिए, इसका जवाब मेरे पास नहीं है. नीचे से कोई सवाल चुनिए, या WhatsApp पर पूछ लीजिए.', go: [wa(text)] };
 };
 window.iceBotAnswer = answer; // used by tests
 
+const FACE = '/course/assets/ashiq.webp';
 const css = document.createElement('style');
 css.textContent = `
-#ib-open{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:9px;min-height:52px;padding:8px 18px;border:2px solid var(--p);border-radius:99px;background:#fff;color:var(--p);font:700 16px/1.3 Poppins,"Noto Sans Devanagari",sans-serif;cursor:pointer;box-shadow:0 6px 20px #0004}
-#ib-open svg{width:24px;height:24px;fill:currentColor}
+#ib-open{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:9px;min-height:52px;padding:4px 20px 4px 5px;border:2px solid var(--p);border-radius:99px;background:#fff;color:var(--p);font:700 16px/1.3 Poppins,"Noto Sans Devanagari",sans-serif;cursor:pointer;box-shadow:0 6px 20px #0004}
 #ib{position:fixed;z-index:21;right:16px;bottom:16px;width:min(390px,calc(100vw - 32px));height:min(600px,calc(100dvh - 32px));display:flex;flex-direction:column;background:#fff;color:var(--k);border-radius:22px;overflow:hidden;box-shadow:0 16px 50px #0007;font-size:16px;line-height:1.5}
-#ib[hidden],#ib-open[hidden]{display:none}
+#ib[hidden],#ib-open[hidden],#ib-tip[hidden]{display:none}
 #ib .top{background:var(--p);color:#fff;padding:12px 8px 12px 18px;display:flex;justify-content:space-between;align-items:center}
+#ib-open img,#ib .top img{width:44px;height:44px;border-radius:50%;flex:none}
+#ib .top>div{display:flex;align-items:center;gap:11px}
+#ib-tip{position:fixed;z-index:20;right:max(14px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 70px);border:0;background:var(--k);color:#fff;font:600 15px/1.4 Poppins,"Noto Sans Devanagari",sans-serif;padding:11px 16px;border-radius:16px 16px 4px 16px;box-shadow:0 6px 20px #0005;cursor:pointer}
+#ib .dots{display:flex;gap:5px;padding:15px 16px}#ib .dots i{width:8px;height:8px;border-radius:50%;background:var(--p);opacity:.35;animation:ibd 1s infinite}#ib .dots i:nth-child(2){animation-delay:.16s}#ib .dots i:nth-child(3){animation-delay:.32s}
+@keyframes ibd{30%{opacity:1;transform:translateY(-4px)}60%{opacity:.35;transform:none}}
+@media(prefers-reduced-motion:reduce){#ib .dots i{animation:none}}
 #ib .top b{display:block;font-size:18px;line-height:1.3}#ib .top small{font-size:13px}
 #ib .top button{width:46px;height:46px;border:0;background:none;color:#fff;font:600 30px/1 Poppins,sans-serif;cursor:pointer}
 #ib .log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:10px;background:#f4f1ff}
+#ib .turn{display:contents}
 #ib .m{max-width:88%;padding:10px 14px;border-radius:16px;white-space:pre-line;overflow-wrap:anywhere}
 #ib .bot{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}#ib .me{background:var(--p);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
 #ib .go{display:flex;flex-wrap:wrap;gap:8px}#ib .go a{min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:12px;background:var(--y);color:var(--k);font-weight:700;font-size:15px;text-decoration:none}
@@ -88,20 +97,35 @@ css.textContent = `
 #ib form button{min-height:48px;padding:8px 18px;border:0;border-radius:14px;background:var(--p);color:#fff;font:700 16px Poppins,"Noto Sans Devanagari",sans-serif;cursor:pointer}
 @media(max-width:500px){#ib{right:0;left:0;bottom:0;width:100%;height:min(620px,86dvh);border-radius:22px 22px 0 0}#ib form{padding-bottom:max(14px,env(safe-area-inset-bottom))}footer{padding-bottom:96px!important}}`;
 document.head.append(css);
-document.body.insertAdjacentHTML('beforeend', `<button id="ib-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>सवाल पूछिए</button>
-<section id="ib" role="dialog" aria-label="सवाल पूछिए" tabindex="-1" hidden><div class="top"><div><b>सवाल पूछिए</b><small>ये automatic जवाब हैं</small></div><button type="button" id="ib-x" aria-label="बंद कीजिए">×</button></div>
+document.body.insertAdjacentHTML('beforeend', `<button id="ib-open" type="button" aria-haspopup="dialog"><img src="${FACE}" width="44" height="44" alt="">Ask Question</button><button id="ib-tip" type="button" hidden>सवाल पूछिए, प्यार से 😊💜</button>
+<section id="ib" role="dialog" aria-label="Ashiq से सवाल पूछिए" tabindex="-1" hidden><div class="top"><div><img src="${FACE}" width="44" height="44" alt=""><div><b>Ashiq</b><small>Ice English · automatic जवाब</small></div></div><button type="button" id="ib-x" aria-label="बंद कीजिए">×</button></div>
 <div class="log" id="ib-log" role="log" aria-live="polite"></div><div class="qs" id="ib-qs"></div>
 <form id="ib-f"><input id="ib-in" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="अपना सवाल लिखिए" aria-label="अपना सवाल लिखिए"><button>भेजिए</button></form></section>`);
 const $ = id => document.getElementById(id), box = $('ib'), log = $('ib-log'), open = $('ib-open');
 const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
-const say = r => {
-  const m = el('div', 'm bot', r.a); log.append(m);
-  if (r.go && r.go.length) { const g = el('div', 'go', ''); r.go.forEach(b => { const a = el('a', '', b.t); a.href = b.h; if (b.h[0] === '#') a.addEventListener('click', close); g.append(a); }); log.append(g); }
+const say = (r, into) => {
+  const m = el('div', 'm bot', r.a); into.append(m);
+  if (r.go && r.go.length) { const g = el('div', 'go', ''); r.go.forEach(b => { const a = el('a', '', b.t); a.href = b.h; if (b.h[0] === '#') a.addEventListener('click', close); g.append(a); }); into.append(g); }
   return m;
 };
-const ask = (text, r) => { const me = el('div', 'm me', text); log.append(me); say(r || answer(text)); log.scrollTop = me.offsetTop - log.offsetTop - 10; };
+// Replies wait in a queue, each after a short "typing" pause.
+const wait = ms => new Promise(f => setTimeout(f, ms));
+let queue = Promise.resolve();
+const reply = (r, into = log, top) => queue = queue.then(async () => {
+  const d = el('div', 'm bot dots', ''); d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i><i></i><i></i>';
+  into.append(d); d.scrollIntoView({ block: 'nearest' });
+  await wait(Math.min(1500, 700 + r.a.length * 5));
+  d.remove(); say(r, into); log.scrollTop = top ? top.offsetTop - log.offsetTop - 10 : log.scrollHeight;
+});
+const ask = (text, r) => { const me = el('div', 'm me', text); const g = el('div', 'turn', ''); g.append(me); log.append(g); log.scrollTop = log.scrollHeight; reply(r || answer(text), g, me); };
 function close() { box.hidden = true; open.hidden = false; open.focus({ preventScroll: true }); }
-open.addEventListener('click', () => { box.hidden = false; open.hidden = true; if (!log.firstChild) say({ a: 'Hello! 😊 मैं Ice English course के सवालों के जवाब देता हूँ. नीचे से सवाल चुनिए, या अपना सवाल लिखिए.' }); box.focus({ preventScroll: true }); });
+const start = () => {
+  box.hidden = false; open.hidden = true; tip.hidden = true; tipped = true; box.focus({ preventScroll: true });
+  if (!log.firstChild) ['Hi, I am Ashiq ❤️', 'Ohh sorry 😅 I mean, my name is Ashiq!', 'सवाल पूछिए, प्यार से 😊💜'].forEach(a => reply({ a }));
+};
+const tip = $('ib-tip'); let tipped = false;
+open.addEventListener('click', start); tip.addEventListener('click', start);
+setTimeout(() => { if (!tipped) { tip.hidden = false; setTimeout(() => tip.hidden = true, 8000); } }, 5000);
 $('ib-x').addEventListener('click', close);
 box.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 TOPICS.filter(t => t.q).forEach(t => { const b = el('button', '', t.q); b.type = 'button'; b.addEventListener('click', () => ask(t.q, { a: t.a, go: t.go })); $('ib-qs').append(b); });
