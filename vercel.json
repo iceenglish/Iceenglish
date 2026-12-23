@@ -1,0 +1,3 @@
+{
+  "redirects": [{ "source": "/course", "destination": "/", "permanent": false }]
+}
