@@ -7,4 +7,4 @@
 </style><body><div id=gl></div><div id=ov></div><script>const LOGO='logo.webp',EB=[];</script><script src=char.js></script><script src=scene.js></script><script>D={segs:[{start:0,end:0}]}</script><script src=over.js></script>
 <script type=module>import*as W from'./world.js';window.D0=await(await fetch('d.json')).json();D=D0;
 await Promise.all(['400 20px Bebas','400 20px Syriac','700 20px Amiri','800 20px Poppins','600 20px Poppins'].map((f,i)=>document.fonts.load(f,['A','ܐ','اﷺ','Aअज़','Aअ'][i])));
-await W.init(D);window.render=t=>{let s=D.scenes[0];D.scenes.forEach(x=>{if(t>=x.start)s=x});W.draw(s.name,t,s.start);over(t,s)};window.ready=1</script>
+await W.init(D);window.render=tn=>{window.TN=tn;const X=D.new,Y=D.old;let i=1;while(i<X.length-1&&tn>X[i])i++;const t=Y[i-1]+(Y[i]-Y[i-1])*Math.min(1,(tn-X[i-1])/Math.max(1e-6,X[i]-X[i-1]));let s=D.scenes[0];D.scenes.forEach(x=>{if(t>=x.start)s=x});W.draw(s.name,t,s.start);over(t,s)};window.ready=1</script>
