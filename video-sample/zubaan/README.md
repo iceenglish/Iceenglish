@@ -1,6 +1,7 @@
 # "English: zaroorat ya ghulami" sample
 
-Uses `../s/char.js` plus:
+Contains:
+- `char.js`: characters (from `../s`, with an arm fix).
 - `scene.js`: studio helpers, changed so lip-sync and captions follow the new voice.
 - `d.py`: caption text and times, scene times, lip-sync data, music. Point it at the voice file. `E` lists the parts of the recording to keep;
   scenes stay written in the first voice's times and are mapped to the new one.
