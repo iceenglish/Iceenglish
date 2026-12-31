@@ -31,6 +31,9 @@ const TOPICS = [
   { id: 'unknown', w: '', strong: 'certificate certificates lifetime validity valid expire live class classes emi installment instalment download guarantee teacher trial demo सर्टिफिकेट सर्टिफ़िकेट लाइफटाइम वैलिडिटी लाइव डाउनलोड किस्त गारंटी टीचर डेमो',
     a: 'इसकी जानकारी मेरे पास नहीं है. सही जवाब के लिए WhatsApp पर पूछ लीजिए.', wa: 1 }
 ];
+// Only while coupon.js shows its box on the page.
+if (window.iceCoupon) TOPICS.push({ id: 'coupon', p: 'coupon code|promo code|code kaha|code kahan|code kaise|कूपन कोड', q: 'Coupon code कहाँ डालूँ?', w: 'coupon coupan cupon promo ice27 कूपन', l: 'code कोड',
+  a: 'Price के नीचे “Coupon code है?” वाले box में code लिखिए और “लगाइए” दबाइए. Code सही होगा तो price कम हो जाएगी, फिर “अभी join करें” दबाइए.', go: [{ t: 'Code डालिए', h: '#price' }] });
 const HELLO = 'hi hello hey hii namaste salam नमस्ते हेलो हैलो'.split(' ');
 const THANKS = 'thanks thank thankyou shukriya dhanyavad धन्यवाद शुक्रिया थैंक्स'.split(' ');
 // Hindi words for lesson topics, so that "फ़ोन पर बात" or "dukan" finds its lesson.
