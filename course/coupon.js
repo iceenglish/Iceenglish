@@ -3,7 +3,7 @@
 {
 const OFFER = {
   code: 'ICE27', price: 364, old: 499,
-  link: '', // Razorpay page of the ₹364 offer
+  link: 'https://rzp.io/rzp/xVimVvg', // Razorpay page of the ₹364 offer
   until: '2027-01-06T00:00:00+05:30', last: '5 जनवरी'
 };
 const PAY = 'https://rzp.io/rzp/0m3s7Ohe';
